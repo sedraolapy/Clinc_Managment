@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\RoleEnum;
 use App\Models\Admin;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -14,11 +15,13 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        Admin::updateOrCreate([
+        $admin =Admin::updateOrCreate([
             'email' => 'admin@example.com'
         ],[
             'name' => 'Admin',
             'password' => Hash::make('123456789'),
         ]);
+
+        $admin->assignRole(RoleEnum::ADMIN->value);
     }
 }

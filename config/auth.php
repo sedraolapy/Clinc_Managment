@@ -51,6 +51,11 @@ return [
             'provider' => 'admins',
         ],
 
+        'web-admin' => [
+            'driver' => 'session',
+            'provider' => 'admins',
+        ],
+
         'api-patient' => [
             'driver' => 'sanctum',
             'provider' => 'patients',

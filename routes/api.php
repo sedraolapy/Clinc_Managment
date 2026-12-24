@@ -1,7 +1,9 @@
 <?php
 
+use App\Enums\RoleEnum;
 use App\Http\Controllers\Api\Admin\AppointmentController;
 use App\Http\Controllers\Api\Admin\DoctorController;
+use App\Http\Controllers\Api\Admin\MedicalServiceController;
 use App\Http\Controllers\Api\Admin\PatientController;
 use App\Http\Controllers\Api\Admin\SpecializationController;
 use App\Http\Controllers\Api\Auth\AuthController;
@@ -26,7 +28,8 @@ Route::middleware('auth:api-admin')->prefix('admin')->group(function () {
     Route::apiResource('doctors', DoctorController::class);
     Route::apiResource('specializations', SpecializationController::class);
     Route::apiResource('patients', PatientController::class);
-Route::apiResource('appointments', AppointmentController::class);
+    Route::apiResource('medical-services', MedicalServiceController::class);
+    Route::apiResource('appointments', AppointmentController::class);
 
 });
 
@@ -36,7 +39,7 @@ Route::middleware('auth:api-patient')->prefix('patient')->group(function () {
 });
 
 
-Route::middleware('auth:api-doctor')->prefix('doctor')->group(function () {
+Route::middleware(['auth:api-doctor', 'role:' . RoleEnum::DOCTOR->value])->prefix('doctor')->group(function () {
     Route::get('appointments', [DoctorAppointmentController::class, 'index']);
     Route::patch('appointments/{id}/status', [DoctorAppointmentController::class, 'changeStatus']);
 });
